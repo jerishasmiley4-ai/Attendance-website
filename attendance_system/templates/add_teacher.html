@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Add Teacher</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text" name="name" class="form-control mb-2" placeholder="Teacher Name" required>
+
+        <input type="text" name="username" class="form-control mb-2" placeholder="Username" required>
+
+        <input type="email" name="email" class="form-control mb-2" placeholder="Email" required>
+
+        <input type="password" name="password" class="form-control mb-2" placeholder="Password" required>
+
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Edit Teacher</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <input type="text" name="first_name" value="{{ teacher.user.first_name }}" placeholder="First Name" class="form-control mb-2">
+        <input type="text" name="last_name" value="{{ teacher.user.last_name }}" placeholder="Last Name" class="form-control mb-2">
+        <input type="email" name="email" value="{{ teacher.user.email }}" placeholder="Email" class="form-control mb-2">
+
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load custom_tags %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="text-center">Attendance - {{ today }}</h3>
+
+    <!-- Already marked message -->
+    {% if already_marked %}
+        <div class="alert alert-success text-center">
+            ⚠️ Attendance already marked — {% if is_admin %}you can edit{% else %}editing disabled{% endif %}
+
+        </div>
+    {% endif %}
+    <form method="get" class="mb-3">
+    <label>Select Date:</label>
+    <input type="date" name="date" value="{{ selected_date }}">
+    <button type="submit" class="btn btn-primary">View</button>
+</form>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <table class="table table-bordered table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>S.No</th>
+                    <th>Roll No</th>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ student.roll_number }}</td>
+                    <td>{{ student.name }}</td>
+
+                    <td>
+                        <!-- Present -->
+                        <label class="me-3">
+                            <input type="radio"
+                                   name="status_{{ student.id }}"
+                                   value="present"
+                                   {% if attendance_today|get_item:student.id == "present" %}checked{% endif %}
+                                   {% if already_marked and not is_admin %}disabled{% endif %}>
+                            <span class="text-success">Present</span>
+                        </label>
+
+                        <!-- Absent -->
+                        <label>
+                            <input type="radio"
+                                   name="status_{{ student.id }}"
+                                   value="absent"
+                                   {% if attendance_today|get_item:student.id == "absent" %}checked{% endif %}
+                                   {% if already_marked and not is_admin %}disabled{% endif %}>
+                            <span class="text-danger">Absent</span>
+                        </label>
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No students found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-3">
+            {% if not already_marked or is_admin %}
+                <button type="submit" class="btn btn-success px-4">
+                    Submit Attendance
+                </button>
+            {% else %}
+                <button type="submit" class="btn btn-warning px-4">
+                 Update Attendance
+               </button>
+            {% endif %}
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

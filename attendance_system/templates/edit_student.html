@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Edit Student</h3>
+
+    <form method="post" action="{% url 'students' %}">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col-md-3">
+                <input type="number" name="roll_number" class="form-control"
+                       value="{{ student.roll_number }}" required>
+            </div>
+
+            <div class="col-md-4">
+                <input type="text" name="name" class="form-control"
+                       value="{{ student.name }}" required>
+            </div>
+
+            <div class="col-md-4">
+                <input type="email" name="email" class="form-control"
+                       value="{{ student.email }}" required>
+            </div>
+
+            <div class="col-md-4 mt-2">
+                <select name="teacher" class="form-control" required>
+                    {% for teacher in teachers %}
+                        <option value="{{ teacher.id }}"
+                            {% if teacher.id == student.teacher.id %}selected{% endif %}>
+                            {{ teacher.user.get_full_name|default:teacher.user.username }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-4 mt-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Update Student
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

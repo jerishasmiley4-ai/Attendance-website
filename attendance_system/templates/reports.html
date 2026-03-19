@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3>Attendance Reports</h3>
+    <form method="get" class="mb-3">
+    <label>Start Date:</label>
+    <input type="date" name="start_date" value="{{ request.GET.start_date }}">
+
+    <label>End Date:</label>
+    <input type="date" name="end_date" value="{{ request.GET.end_date }}">
+
+    <label>Month:</label>
+    <input type="month" name="month" value="{{ request.GET.month }}">
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
+    <a href="{% url 'export_excel' %}" class="btn btn-success mb-3">
+    Download Excel
+</a>
+   <table class="table table-bordered table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>S.No</th>
+                <th>Roll No</th>
+                <th>Student</th>
+                <th>Total Days</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ report.student.roll_number }}</td>
+                <td>{{ report.student.name }}</td>
+                <td>{{ report.total_days }}</td>
+                <td>{{ report.present }}</td>
+                <td>{{ report.absent }}</td>
+                <td>{{ report.percentage }}%</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" class="text-center">No reports found</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
